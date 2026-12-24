@@ -76,13 +76,40 @@ header .btn{min-height:44px;padding:0 16px}
 .checks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks svg{flex:none;margin-top:4px}
-.acciones{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(40px,6vw,72px)}
+.parte{background:#fff;color:#0f1e2e;border-radius:14px;padding:clamp(18px,2.6vw,26px);margin-bottom:clamp(40px,6vw,64px);box-shadow:0 18px 36px rgba(0,0,0,.22);max-width:520px}
+.parte h2{font-size:30px;margin-bottom:14px}
+.parte .grupo{margin-bottom:14px}
+.parte .lab{display:block;font-weight:700;margin-bottom:8px}
+.trab{display:flex;flex-wrap:wrap;gap:6px}
+.trab input{position:absolute;opacity:0;pointer-events:none}
+.trab label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #6e8296;font-weight:600;cursor:pointer}
+.trab input:checked+label{background:#1550a8;border-color:#1550a8;color:#fff}
+.trab input:focus-visible+label{outline:3px solid #a4521e;outline-offset:2px}
+.rango{display:flex;align-items:center;gap:14px}
+.rango input{flex:1;accent-color:#1550a8;height:44px}
+.rango output{font:700 34px/1 var(--fd);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:#1550a8}
+.res{border-top:2px solid #e3ebf4;padding-top:12px;margin-top:4px}
+.res strong{display:block;font:700 38px/1 var(--fd);color:#1550a8}
+.res span{color:#4a5b6c;font-size:15px}
+.parte .btn{width:100%;margin-top:14px}
+.parte .nota{font-size:13.5px;color:#4a5b6c;margin:10px 0 0}
+.zocalo{display:flex;align-items:stretch;background:#fff;color:#0f1e2e;font-weight:600;border-top:4px solid #0f1e2e}
+.zocalo b{flex:none;background:#a4521e;color:#fff;font:700 20px/1 var(--fd);letter-spacing:.06em;display:grid;place-items:center;padding:0 16px}
+.cinta{overflow:hidden;flex:1;white-space:nowrap;padding:12px 0}
+.cinta div{display:inline-block;padding-left:100%;animation:cinta 45s linear infinite}
+.cinta:hover div{animation-play-state:paused}
+.cinta span{margin-right:28px}
+.cinta span::after{content:"";display:inline-block;width:8px;height:8px;background:#a4521e;margin-left:28px;vertical-align:middle}
+@keyframes cinta{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.cinta{white-space:normal}.cinta div{padding-left:16px;animation:none}}
 .equipo{align-self:end}
 .equipo svg{display:block;width:100%;height:auto}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.equipo{order:-1;max-width:460px}.acciones{padding-bottom:48px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.equipo{order:-1;max-width:460px}.parte{margin-bottom:40px}}
 .seg{fill:#7fe3ff;filter:drop-shadow(0 0 3px rgba(127,227,255,.75))}
 .seg.off{fill:#123848;filter:none}
-.aire path{stroke-dasharray:240;stroke-dashoffset:0}
+.aire path{stroke-dasharray:240;stroke-dashoffset:0;opacity:0}
 .corre .aire path{animation:sopla 2.6s ease-out both}
 .corre .aire path:nth-child(2){animation-delay:.25s}.corre .aire path:nth-child(3){animation-delay:.5s}
 @keyframes sopla{from{stroke-dashoffset:240;opacity:0}to{stroke-dashoffset:0;opacity:1}}
@@ -195,7 +222,7 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
 </style>
 </head>
 <body>
-<a class="salto" href="#consulta">Ir a pedir presupuesto</a>
+<a class="salto" href="#pedido">Ir a pedir presupuesto</a>
 <div class="maqueta">Maqueta: las reseñas y algunas respuestas son de ejemplo hasta tener las reales.</div>
 
 <header>
@@ -223,19 +250,19 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
   <div>
    <h1>Instalación y reparación de aire acondicionado en CABA y el conurbano</h1>
    <p class="sub">Instalo, reparo y hago el service de tu equipo. Mandame por WhatsApp qué necesitás y una foto del lugar, y te paso el presupuesto antes de ir.</p>
-   <ul class="checks">
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Todo tipo de equipos: split, ventana, piso techo y más</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Garantía de un año en cada trabajo</li>
-    <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Técnico instalador con curso aprobado</li>
-   </ul>
-   <div class="acciones">
-    <a class="btn blanco" href="#consulta">Pedir presupuesto</a>
-    <a class="btn linea" href="#servicios">Ver servicios</a>
+   <div class="parte" id="pedido">
+    <h2>¿Cuánto equipo necesitás?</h2>
+    <div class="grupo"><span class="lab" id="t-lab">¿Qué necesitás?</span><div class="trab" role="radiogroup" aria-labelledby="t-lab" id="h-trab"></div></div>
+    <div class="grupo"><label class="lab" for="h-m2">Metros del ambiente</label><div class="rango"><input type="range" id="h-m2" min="8" max="70" step="1" value="20"><output id="h-m2o" for="h-m2">20 m²</output></div></div>
+    <label class="check"><input type="checkbox" id="h-sol"> Le da mucho sol o tiene mucho vidrio</label>
+    <div class="res" aria-live="polite"><strong id="h-res">2250 frigorías</strong><span id="h-det"></span></div>
+    <a class="btn wa" id="h-wa" href="https://wa.me/5491158481675" target="_blank" rel="noopener">Pedir presupuesto por WhatsApp<span class="sr"> (se abre en otra ventana)</span></a>
+    <p class="nota">Cuenta de referencia: unas 100 frigorías por m², 130 si el ambiente es caluroso. En la visita se confirma.</p>
    </div>
   </div>
   <div class="equipo">
    <svg id="split" viewBox="0 0 520 330" role="img" aria-labelledby="split-t">
-    <title id="split-t">Equipo split encendido: el visor baja de 34 a 24 grados mientras sale aire frío</title>
+    <title id="split-t">Equipo split: el visor marca 34 grados y baja a 24 cuando calculás tu equipo</title>
     <path d="M500 74h14v256M500 92h6v238" stroke="#d38a55" stroke-width="7" fill="none" stroke-linecap="round"/>
     <path d="M500 74h14v256M500 92h6v238" stroke="#a4521e" stroke-width="2" fill="none" opacity=".5"/>
     <rect x="12" y="30" width="490" height="150" rx="26" fill="#f6f9fc"/>
@@ -254,6 +281,7 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
    </svg>
   </div>
  </div>
+ <div class="zocalo"><b>AMSUR</b><div class="cinta"><div><span>Instalación, reparación, carga de gas y limpieza de todo tipo de aires</span><span>CABA y conurbano</span><span>Garantía de un año en cada trabajo</span><span>Presupuesto por WhatsApp antes de ir</span><span>Técnico instalador con curso aprobado</span></div></div></div>
 </section>
 
 <section id="servicios">
@@ -424,7 +452,7 @@ chips('c-sint','y',sint);
 chips('c-eq','e',eq);
 chips('c-fg','g',fg,fg.length-1);
 $('zonas-l').innerHTML=['CABA',...zs].map(z=>`<option value="${z}">`).join('');
-$('gal').innerHTML=gal.map(g=>`<figure><video src="media/${g[0]}.mp4" poster="media/${g[0]}.jpg" controls playsinline preload="none" aria-label="${g[1]}"></video><figcaption>${g[1]}</figcaption></figure>`).join('');
+$('gal').innerHTML=gal.map(g=>`<figure><video src="media/${g[0]}.mp4" poster="media/${g[0]}.jpg" muted controls playsinline preload="none" aria-label="${g[1]}"></video><figcaption>${g[1]}</figcaption></figure>`).join('');
 $('res').innerHTML=res.map(r=>`<article class="resena"><p class="est" role="img" aria-label="${r[2]} de 5 estrellas">${'★'.repeat(r[2])}<span class="v">${'★'.repeat(5-r[2])}</span></p><p>${r[3]}</p><b>${r[0]}</b><small>${r[1]}</small></article>`).join('');
 $('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
@@ -466,14 +494,30 @@ $('serv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  const top=$('consulta').getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight);
  scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 
-// visor de 7 segmentos del split: baja de 34 a 24 una vez al cargar
+// visor de 7 segmentos del split: marca 34 y baja a 24 cuando usás la calculadora
 const segs={a:[6,0,26,6],b:[32,6,6,25],c:[32,37,6,25],d:[6,62,26,6],e:[0,37,6,25],f:[0,6,6,25],g:[6,31,26,6]};
 const dig={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
 const lcd=$('lcd');
 const pinta=n=>{lcd.innerHTML=String(n).split('').map((d,k)=>`<g transform="translate(${k*36} 0) scale(.62 .62) skewX(-6)">${Object.entries(segs).map(([s,r])=>`<rect class="seg${dig[d].includes(s)?'':' off'}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="2"/>`).join('')}</g>`).join('')};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce){pinta(24)}else{let n=34;pinta(n);$('split').classList.add('corre');
- setTimeout(function baja(){n--;pinta(n);if(n>24)setTimeout(baja,n>27?180:320)},700)}
+let enfriado=false;pinta(34);
+const enfria=()=>{if(enfriado)return;enfriado=true;
+ if(reduce){pinta(24);$('split').querySelectorAll('.aire path').forEach(p=>p.style.opacity=1);return}
+ let n=34;$('split').classList.add('corre');
+ setTimeout(function baja(){n--;pinta(n);if(n>24)setTimeout(baja,n>27?120:240)},200)};
+
+// calculadora de frigorías de la portada: arma el WhatsApp con los datos
+$('h-trab').innerHTML=serv.map((x,i)=>`<input type="radio" name="ht" id="ht${i}" value="${x[0]}"${i?'':' checked'}><label for="ht${i}">${x[0]}</label>`).join('');
+const calcPortada=()=>{const m=+$('h-m2').value,sol=$('h-sol').checked,nec=Math.round(m*(sol?130:100)),r=tam.find(t=>t>=nec*.95),fm=n=>n.toLocaleString('es-AR');
+ $('h-m2o').textContent=m+' m²';
+ $('h-res').textContent=r?`${fm(r)} frigorías`:'Lo vemos en la visita';
+ $('h-det').textContent=r?`Necesitás unas ${fm(nec)} frigorías: te conviene un equipo de ${fm(r)}.`:`Necesitás unas ${fm(nec)} frigorías. Para ese tamaño a veces van dos equipos.`;
+ const t=document.querySelector('input[name=ht]:checked').value;
+ const msg=`Hola. Necesito: ${t.toLowerCase()}.\nEl ambiente tiene unos ${m} m²${sol?' y le da mucho sol':''}${r?`, calculo un equipo de ${fm(r)} frigorías`:''}.\n¿Me pasás un presupuesto?`;
+ $('h-wa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(msg)};
+['input','change'].forEach(ev=>{$('h-m2').addEventListener(ev,()=>{calcPortada();enfria()});$('h-sol').addEventListener(ev,()=>{calcPortada();enfria()})});
+$('h-trab').addEventListener('change',calcPortada);
+calcPortada();
 
 // menú del celular
 const nav=$('nav'),mb=document.querySelector('.menu');
