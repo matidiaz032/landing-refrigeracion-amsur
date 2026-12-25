@@ -68,6 +68,12 @@ header .btn{min-height:44px;padding:0 16px}
  .menu{display:inline-grid;place-items:center}
  header .btn .largo{display:none}
 }
+@media(max-width:560px){
+ header .wrap{gap:12px;min-height:60px}
+ .logo{font-size:20px;gap:8px}
+ .logo svg{width:28px;height:28px}
+ header .btn{display:none}
+}
 
 /* portada */
 .hero{background:var(--azul);color:#fff;padding:clamp(28px,4vw,48px) 0 0;overflow:hidden}
@@ -167,7 +173,17 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 .galeria figure{margin:0}
 .galeria video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#06202c}
 .galeria figcaption{margin-top:10px;color:var(--soft);font-size:16px}
-@media(max-width:760px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.galeria figure:first-child{grid-column:1/-1;max-width:420px}}
+.gal-nav{display:none}
+@media(max-width:760px){
+ .galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px);scroll-padding-inline:clamp(16px,4vw,40px)}
+ .galeria::-webkit-scrollbar{display:none}
+ .galeria figure{flex:0 0 100%;scroll-snap-align:start}
+ .gal-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+ .gal-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--azul-t);background:none;color:var(--azul-t);font:700 24px/1 Barlow,sans-serif;cursor:pointer}
+ .gal-nav button:disabled{opacity:.35;cursor:default}
+ .gal-nav span{min-width:5ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){.galeria{scroll-behavior:smooth}}
 
 /* quién soy */
 .quien{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -345,7 +361,8 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
  <div class="wrap">
   <h2>Trabajos hechos</h2>
   <p class="intro">Videos de trabajos reales, en departamentos y casas.</p>
-  <div class="galeria" id="gal"></div>
+  <div class="galeria" id="gal" role="region" aria-label="Videos de trabajos" tabindex="0"></div>
+  <div class="gal-nav"><button type="button" id="gal-ant" aria-label="Video anterior">&lsaquo;</button><span id="gal-pos" aria-live="polite">1 de 3</span><button type="button" id="gal-sig" aria-label="Video siguiente">&rsaquo;</button></div>
  </div>
 </section>
 
@@ -469,6 +486,11 @@ $('zonas-l').innerHTML=['CABA',...zs].map(z=>`<option value="${z}">`).join('');
 $('gal').innerHTML=gal.map(g=>`<figure><video data-src="media/${g[0]}.mp4" data-poster="media/${g[0]}.jpg" width="480" height="854" muted controls playsinline preload="none" aria-label="${g[1]}"></video><figcaption>${g[1]}</figcaption></figure>`).join('');
 const carga=v=>{v.poster=v.dataset.poster;v.src=v.dataset.src;v.removeAttribute('data-src')};
 if(window.IntersectionObserver){const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazy.unobserve(e.target);carga(e.target)}}),{rootMargin:'400px 0px'});document.querySelectorAll('#gal video').forEach(v=>lazy.observe(v))}else document.querySelectorAll('#gal video').forEach(carga);
+{const g=$('gal'),ant=$('gal-ant'),sig=$('gal-sig'),pos=$('gal-pos'),figs=[...g.querySelectorAll('figure')];let act=0;
+ const paso=()=>(figs.length>1?figs[1].offsetLeft-figs[0].offsetLeft:g.clientWidth)||1;
+ const pinta=()=>{const i=Math.max(0,Math.min(figs.length-1,Math.round(g.scrollLeft/paso())));if(i===act&&pos.textContent)return;act=i;pos.textContent=(i+1)+' de '+figs.length;ant.disabled=i===0;sig.disabled=i===figs.length-1;figs.forEach((f,k)=>{if(k!==i){const v=f.querySelector('video');if(v&&!v.paused)v.pause()}})};
+ ant.addEventListener('click',()=>g.scrollBy({left:-paso()}));sig.addEventListener('click',()=>g.scrollBy({left:paso()}));
+ let t;g.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(pinta,80)},{passive:true});pos.textContent='';act=-1;pinta();}
 $('res').innerHTML=res.map(r=>`<article class="resena"><p class="est" role="img" aria-label="${r[2]} de 5 estrellas">${'★'.repeat(r[2])}<span class="v">${'★'.repeat(5-r[2])}</span></p><p>${r[3]}</p><b>${r[0]}</b><small>${r[1]}</small></article>`).join('');
 $('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
