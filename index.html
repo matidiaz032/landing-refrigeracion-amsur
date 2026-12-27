@@ -20,7 +20,8 @@
 --control:light-dark(#6e8296,#7b90a8);
 --cobre:light-dark(#a4521e,#e8955c);
 --verde:#17783f;
---fd:"Barlow Condensed","Arial Narrow",sans-serif}
+--fd:"Barlow Condensed","Arial Narrow",sans-serif;
+--ease-out:cubic-bezier(0.23,1,0.32,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -51,10 +52,12 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
 .logo svg{flex:none}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 nav a{color:var(--ink);text-decoration:none;font-weight:500}
-nav a:hover{color:var(--azul-t)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 17px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+@media(hover:hover) and (pointer:fine){nav a:hover{color:var(--azul-t)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 17px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color 150ms ease,transform 160ms var(--ease-out)}
+.btn:active,.trab label:active,.gal-nav button:active,.calc button:active,#pausa:active,#fab:active{transform:scale(.97)}
+.gal-nav button,.calc button,#pausa{transition:transform 160ms var(--ease-out)}
 .btn.azul{background:var(--azul);color:#fff}
-.btn.azul:hover{background:light-dark(#0f428e,#164494)}
+@media(hover:hover) and (pointer:fine){.btn.azul:hover{background:light-dark(#0f428e,#164494)}}
 .btn.blanco{background:#fff;color:#1550a8}
 .btn.linea{border-color:currentColor;color:#fff;background:transparent}
 .btn.wa{background:var(--verde);color:#fff}
@@ -62,7 +65,9 @@ header .btn{min-height:44px;padding:0 16px}
 .menu{display:none;width:44px;height:44px;border:1px solid var(--control);border-radius:10px;background:none;color:var(--ink);cursor:pointer}
 @media(max-width:900px){
  nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--linea);display:none}
- nav.open{display:block}
+ nav{opacity:0;transform:translateY(-4%);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out),display 180ms allow-discrete}
+ nav.open{display:block;opacity:1;transform:none}
+ @starting-style{nav.open{opacity:0;transform:translateY(-4%)}}
  nav ul{flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 16px}
  nav a{display:block;padding:12px 0}
  .menu{display:inline-grid;place-items:center}
@@ -92,7 +97,7 @@ header .btn{min-height:44px;padding:0 16px}
 .parte .lab{display:block;font-weight:700;margin-bottom:8px}
 .trab{display:flex;flex-wrap:wrap;gap:6px}
 .trab input{position:absolute;opacity:0;pointer-events:none}
-.trab label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #6e8296;font-weight:600;cursor:pointer}
+.trab label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #6e8296;font-weight:600;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 160ms var(--ease-out)}
 .trab input:checked+label{background:#1550a8;border-color:#1550a8;color:#fff}
 .trab input:focus-visible+label{outline:3px solid #a4521e;outline-offset:2px}
 .rango{display:flex;align-items:center;gap:14px}
@@ -122,7 +127,7 @@ header .btn{min-height:44px;padding:0 16px}
 .seg{fill:#7fe3ff;filter:drop-shadow(0 0 3px rgba(127,227,255,.75))}
 .seg.off{fill:#123848;filter:none}
 .aire path{stroke-dasharray:240;stroke-dashoffset:0;opacity:0}
-.corre .aire path{animation:sopla 2.6s ease-out both}
+.corre .aire path{animation:sopla 2.6s var(--ease-out) both}
 .corre .aire path:nth-child(2){animation-delay:.25s}.corre .aire path:nth-child(3){animation-delay:.5s}
 @keyframes sopla{from{stroke-dashoffset:240;opacity:0}to{stroke-dashoffset:0;opacity:1}}
 
@@ -241,9 +246,11 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* botón flotante */
-#fab{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s,opacity .2s}
-#fab.oculto{opacity:0;transform:scale(.7);pointer-events:none;visibility:hidden}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#fab{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out),visibility 200ms}
+#fab.oculto{opacity:0;transform:scale(.9);pointer-events:none;visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}
+ .btn:active,.trab label:active,.gal-nav button:active,.calc button:active,#pausa:active,#fab:active,#fab.oculto{transform:none}
+ nav,nav.open{transform:none!important}}
 </style>
 </head>
 <body>
