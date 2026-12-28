@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maqueta landing aire acondicionado</title>
-<meta name="claude:search" content="Maqueta de landing de Refrigeración Amsur, técnico de aire acondicionado en CABA y el conurbano bonaerense. Portada azul con un split dibujado cuyo visor baja de 34 a 24 grados, servicios, armador que arma el mensaje de WhatsApp con calculadora de frigorías, videos de trabajos, foto del técnico con su formación y garantía, zonas, reseñas de ejemplo y preguntas frecuentes.">
+<title>Refrigeración Amsur | Aire acondicionado en CABA y conurbano</title>
+<meta name="description" content="Instalación, reparación, carga de gas, limpieza y mantenimiento de aire acondicionado en CABA y el conurbano. Técnico instalador certificado, garantía de un año. Pedí el precio por WhatsApp.">
+<meta name="claude:search" content="Landing de Refrigeración Amsur, técnico de aire acondicionado en CABA y el conurbano bonaerense. Portada azul con un split dibujado cuyo visor baja de 34 a 24 grados, servicios, armador que arma el mensaje de WhatsApp con calculadora de frigorías, videos de trabajos, foto del técnico con su formación y garantía, zonas y preguntas frecuentes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,10 +41,6 @@ footer :focus-visible,.hero .texto :focus-visible{outline-color:#fff}
 .salto:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* aviso de maqueta */
-.maqueta{background:#fff6d6;color:#4a3a00;font-size:14px;padding:8px 0;text-align:center}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .maqueta{background:#3a3110;color:#f3e3a6}}
-:root[data-theme=dark] .maqueta{background:#3a3110;color:#f3e3a6}
 
 /* encabezado */
 header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--linea)}
@@ -224,7 +221,6 @@ input[type=text],input[type=number]{width:100%;font:16px Barlow,sans-serif;min-h
 .resena .est{color:#b7791f;letter-spacing:2px;margin:0 0 8px}
 .resena .est .v{color:var(--linea)}
 .resena b{display:block}.resena small{color:var(--soft)}
-.rotulo{font-size:14px;color:var(--soft);margin-top:20px}
 @media(max-width:860px){.resenas{grid-template-columns:minmax(0,1fr)}}
 
 /* preguntas */
@@ -255,7 +251,6 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
 </head>
 <body>
 <a class="salto" href="#pedido">Ir a pedir presupuesto</a>
-<div class="maqueta">Maqueta: las reseñas y algunas respuestas son de ejemplo hasta tener las reales.</div>
 
 <header>
  <div class="wrap">
@@ -416,11 +411,11 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
  </div>
 </section>
 
-<section id="resenas" aria-labelledby="res-t">
+<!-- Reseñas: oculta hasta tener reseñas reales de clientes. Para mostrarla, cargar las reales en const res y quitar el atributo hidden. -->
+<section id="resenas" aria-labelledby="res-t" hidden>
  <div class="wrap">
   <h2 id="res-t">Lo que dicen los clientes</h2>
   <div class="resenas" id="res"></div>
-  <p class="rotulo">Reseñas de ejemplo. En el sitio real van reseñas de clientes reales, por ejemplo las de Google.</p>
  </div>
 </section>
 
@@ -428,7 +423,6 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
  <div class="wrap">
   <h2>Preguntas frecuentes</h2>
   <div class="faq" id="faq"></div>
-  <p class="rotulo">Algunas respuestas son de ejemplo, a confirmar.</p>
  </div>
 </section>
 </main>
@@ -438,7 +432,7 @@ footer small{display:block;margin-top:28px;grid-column:1/-1;color:#c3d5ef;font-s
   <div><h3>Refrigeración Amsur</h3><p>Instalación, reparación, carga de gas, limpieza y mantenimiento de aire acondicionado.</p></div>
   <div><h3>Zonas</h3><p>CABA y conurbano bonaerense.</p></div>
   <div><h3>Contacto</h3><p>WhatsApp: <a id="wa-pie" href="#consulta">11 5847-1675</a><br>Días y horarios a coordinar</p></div>
-  <small>Maqueta en preparación. Sitio: Matías Díaz, desarrollador web.</small>
+  <small>Sitio: <a href="https://matidiaz032.github.io/" target="_blank" rel="noopener">Matías Díaz, desarrollador web</a>.</small>
  </div>
 </footer>
 
@@ -485,6 +479,7 @@ const faq=[
 const $=id=>document.getElementById(id);
 const svgIc=k=>`<svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic[k]}</svg>`;
 $('serv').innerHTML=serv.map((s,i)=>`<div class="serv">${svgIc(s[1])}<h3>${s[0]}</h3><p>${s[2]}</p><button type="button" data-i="${i}">Consultar por ${s[0].toLowerCase()}</button></div>`).join('');
+$('res').innerHTML=res.map(r=>`<article class="resena"><p class="est" role="img" aria-label="${r[2]} de 5 estrellas">${'★'.repeat(r[2])}<span class="v">${'★'.repeat(5-r[2])}</span></p><p>${r[3]}</p><b>${r[0]}</b><small>${r[1]}</small></article>`).join('');
 const chips=(id,name,opts,sel=0)=>{$(id).innerHTML=opts.map((o,i)=>`<input type="radio" name="${name}" id="${name}${i}" value="${o}"${i===sel?' checked':''}><label for="${name}${i}">${o}</label>`).join('')};
 chips('c-serv','s',serv.map(s=>s[0]));
 chips('c-sint','y',sint);
@@ -499,7 +494,6 @@ if(window.IntersectionObserver){const lazy=new IntersectionObserver(es=>es.forEa
  const pinta=()=>{const i=Math.max(0,Math.min(figs.length-1,Math.round(g.scrollLeft/paso())));if(i===act&&pos.textContent)return;act=i;pos.textContent=(i+1)+' de '+figs.length;ant.disabled=i===0;sig.disabled=i===figs.length-1;figs.forEach((f,k)=>{if(k!==i){const v=f.querySelector('video');if(v&&!v.paused)v.pause()}})};
  ant.addEventListener('click',()=>g.scrollBy({left:-paso()}));sig.addEventListener('click',()=>g.scrollBy({left:paso()}));
  let t;g.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(pinta,80)},{passive:true});pos.textContent='';act=-1;pinta();}
-$('res').innerHTML=res.map(r=>`<article class="resena"><p class="est" role="img" aria-label="${r[2]} de 5 estrellas">${'★'.repeat(r[2])}<span class="v">${'★'.repeat(5-r[2])}</span></p><p>${r[3]}</p><b>${r[0]}</b><small>${r[1]}</small></article>`).join('');
 $('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 // calculadora de frigorías
